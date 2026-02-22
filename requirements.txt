@@ -1,0 +1,52 @@
+# ============================================================
+# requirements.txt — Doosan E0509 로봇팔 시뮬레이션 컨트롤러
+# ============================================================
+#
+# 이 파일은 Windows(WSL2) / Ubuntu 환경에서 필요한 패키지 목록이다.
+# Docker를 사용하면 Dockerfile이 대부분 설치해주므로,
+# 이 파일은 참고용 + pip 패키지 설치용이다.
+#
+# ── 사용법 ──
+# pip3 install -r requirements.txt
+#
+# ── 주의 ──
+# ROS2 패키지(rclpy, moveit_msgs 등)는 pip이 아닌 apt로 설치한다.
+# 아래 [apt 패키지] 섹션 참고.
+# ============================================================
+
+# ── pip 패키지 ──
+numpy
+PyQt5
+setuptools
+
+# ============================================================
+# [apt 패키지 — pip install이 아닌 apt-get install로 설치]
+#
+# ROS2 Humble 설치 (Ubuntu 22.04 / WSL2):
+#   sudo apt install ros-humble-desktop
+#
+# MoveIt2:
+#   sudo apt install ros-humble-moveit ros-humble-moveit-configs-utils
+#
+# ros2_control + Gazebo:
+#   sudo apt install ros-humble-ros2-control ros-humble-ros2-controllers
+#   sudo apt install ros-humble-gazebo-ros2-control ros-humble-gazebo-ros-pkgs
+#
+# 기타 ROS2 도구:
+#   sudo apt install ros-humble-joint-state-publisher ros-humble-joint-state-publisher-gui
+#   sudo apt install ros-humble-xacro ros-humble-robot-state-publisher
+#
+# pymoveit2 (소스 빌드):
+#   cd ~/ros2_ws/src
+#   git clone https://github.com/AndrejOrsula/pymoveit2.git
+#
+# doosan-robot2 (소스 빌드):
+#   cd ~/ros2_ws/src
+#   git clone -b humble https://github.com/doosan-robotics/doosan-robot2.git
+#   sudo apt install libpoco-dev
+#
+# 전체 빌드:
+#   cd ~/ros2_ws
+#   colcon build --packages-skip dsr_realtime_control
+#   source install/setup.bash
+# ============================================================

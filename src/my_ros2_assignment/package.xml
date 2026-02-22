@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>my_ros2_assignment</name>
+  <version>0.1.0</version>
+  <description>Doosan E0509 로봇암 시뮬레이션 컨트롤러 (MoveIt2 + PyQt5 GUI)</description>
+  <maintainer email="user@example.com">user</maintainer>
+  <license>MIT</license>
+
+  <!-- 빌드 타입: ament_python (순수 Python 패키지) -->
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <!-- ROS2 핵심 -->
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+
+  <!-- MoveIt2 관련 -->
+  <exec_depend>moveit_msgs</exec_depend>
+
+  <!-- 액션 인터페이스 -->
+  <exec_depend>control_msgs</exec_depend>
+
+  <!-- TF2 좌표 변환 -->
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>tf2_geometry_msgs</exec_depend>
+
+  <!-- 테스트 -->
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
